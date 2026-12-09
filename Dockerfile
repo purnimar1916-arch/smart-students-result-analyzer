@@ -1,10 +1,16 @@
-FROM maven:3.9.9-eclipse-temurin-17 AS build
+FROM eclipse-temurin:17-jdk AS build
 WORKDIR /app
-COPY pom.xml .
 COPY . .
+RUN mkdir -p src/main/java/com/example/analyzer src/main/resources/static && \
+    mv *.java src/main/java/com/example/analyzer/ && \
+    mv index.html src/main/resources/static/ || true && \
+    mv script.js src/main/resources/static/ || true && \
+    mv style.css src/main/resources/static/ || true && \
+    ls -R src
 RUN mvn clean package -DskipTests
+
 FROM eclipse-temurin:17-jre
 WORKDIR /app
-COPY --from=build /app/target/smart-student-result-analyzer-1.0.0.jar app.jar
+COPY --from=build /app/target/*.jar app.jar
 EXPOSE 10000
-CMD ["sh", "-c", "java -Dserver.port=${PORT:-10000} -Dserver.address=0.0.0.0 -jar app.jar"]
+CMD ["java", "-jar", "app.jar"]
