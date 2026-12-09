@@ -1,16 +1,9 @@
-FROM eclipse-temurin:17-jdk AS build
-WORKDIR /app
-COPY . .
-RUN mkdir -p src/main/java/com/example/analyzer src/main/resources/static && \
-    mv *.java src/main/java/com/example/analyzer/ && \
-    mv index.html src/main/resources/static/ || true && \
-    mv script.js src/main/resources/static/ || true && \
-    mv style.css src/main/resources/static/ || true && \
-    ls -R src
-RUN mvn clean package -DskipTests
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-FROM eclipse-temurin:17-jre
-WORKDIR /app
-COPY --from=build /app/target/*.jar app.jar
-EXPOSE 10000
-CMD ["java", "-jar", "app.jar"]
+@SpringBootApplication
+public class SmartStudentResultAnalyzerApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(SmartStudentResultAnalyzerApplication.class, args);
+    }
+}
