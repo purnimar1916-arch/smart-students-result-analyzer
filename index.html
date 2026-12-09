@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Student Result Analyzer</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">S</span><span>STUDENT<span class="muted">WISE</span></span></div><span class="topnote">SMART RESULT ANALYZER</span></header>
+<main class="layout">
+  <section class="intro">
+    <div class="eyebrow">YOUR PROGRESS, MADE CLEAR</div>
+    <h1>Understand your results.<br><span>Plan your next success.</span></h1>
+    <p>Enter marks for five subjects and get your total, percentage, grade and a simple performance review.</p>
+    <div class="mini-points"><span>✓ Instant calculation</span><span>✓ Easy grade analysis</span><span>✓ Helpful feedback</span></div>
+  </section>
+  <section class="panel">
+    <div class="panelhead"><div><div class="eyebrow">RESULT DETAILS</div><h2>Student information</h2></div><span class="pill">5 SUBJECTS</span></div>
+    <form id="resultForm">
+      <label for="studentName">Student name</label><input id="studentName" type="text" maxlength="60" placeholder="e.g. Ananya Sharma" required>
+      <div class="fieldtitle">Enter subject marks <small>Each subject is out of 100</small></div>
+      <div class="grid">
+        <div><label for="m1">Subject 1</label><input id="m1" type="number" min="0" max="100" placeholder="0–100" required></div>
+        <div><label for="m2">Subject 2</label><input id="m2" type="number" min="0" max="100" placeholder="0–100" required></div>
+        <div><label for="m3">Subject 3</label><input id="m3" type="number" min="0" max="100" placeholder="0–100" required></div>
+        <div><label for="m4">Subject 4</label><input id="m4" type="number" min="0" max="100" placeholder="0–100" required></div>
+        <div class="last"><label for="m5">Subject 5</label><input id="m5" type="number" min="0" max="100" placeholder="0–100" required></div>
+      </div>
+      <button class="primary" type="submit">Analyze my result <span>→</span></button>
+      <button class="secondary" type="reset">Clear details</button>
+    </form>
+    <section id="result" class="result" aria-live="polite" hidden></section>
+    <p class="footnote">Pass rule used in this demo: at least 35 marks in every subject.</p>
+  </section>
+</main>
+<footer>SMART STUDENT RESULT ANALYZER <span>Built with Java & Spring Boot</span></footer>
+<script src="script.js"></script>
+</body></html>
